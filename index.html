@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Pratama MD | Social Links</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Reset & Fullscreen base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 30% 20%, #0b1120, #020408);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Particle background */
+        .particles-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particles-bg span {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: floatParticle 10s infinite alternate ease-in-out;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(0px) scale(1);
+                opacity: 0.2;
+            }
+            100% {
+                transform: translateY(-40px) scale(1.3);
+                opacity: 0.6;
+            }
+        }
+
+        /* Main container: vertical list */
+        .vertical-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* 3D Card style */
+        .card-3d {
+            display: block;
+            text-decoration: none;
+            background: rgba(20, 30, 55, 0.55);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 2rem;
+            padding: 1.5rem 1.8rem;
+            transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1), box-shadow 0.3s ease, border-color 0.2s;
+            transform-style: preserve-3d;
+            will-change: transform;
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.4);
+            margin-bottom: 1.8rem;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .card-3d:last-child {
+            margin-bottom: 0;
+        }
+
+        .card-3d:hover {
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 30px 40px -15px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 200, 255, 0.2);
+        }
+
+        /* Icon styling */
+        .social-icon {
+            font-size: 3rem;
+            filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.3));
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            flex-shrink: 0;
+            width: 3.5rem;
+            text-align: center;
+        }
+
+        .card-3d:hover .social-icon {
+            transform: scale(1.08) translateY(-3px);
+            filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.4));
+        }
+
+        /* Text content */
+        .card-content {
+            flex: 1;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+            background: linear-gradient(to right, #f0f4ff, #cbd5ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .card-sub {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.2rem;
+        }
+
+        .card-sub i {
+            font-size: 0.75rem;
+            opacity: 0.7;
+        }
+
+        /* Underline hover effect */
+        .hover-line {
+            width: 2rem;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.3);
+            margin-top: 0.6rem;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .card-3d:hover .hover-line {
+            width: 3rem;
+            background: #3b82f6;
+        }
+
+        /* Header without footer */
+        .main-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .gradient-title {
+            background: linear-gradient(135deg, #FFFFFF, #94b0ff, #3b82f6);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmer 5s linear infinite;
+            font-size: 2.8rem;
+            font-weight: 800;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .sub-head {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-top: 0.5rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Animation fade-in for cards */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-3d {
+            animation: slideUp 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+            opacity: 0;
+        }
+
+        .card-3d:nth-child(1) { animation-delay: 0.05s; }
+        .card-3d:nth-child(2) { animation-delay: 0.15s; }
+        .card-3d:nth-child(3) { animation-delay: 0.25s; }
+        .card-3d:nth-child(4) { animation-delay: 0.35s; }
+
+        /* Floating header animation */
+        .float-slow {
+            animation: floatSoft 3s ease-in-out infinite;
+        }
+
+        @keyframes floatSoft {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem;
+            }
+            .card-3d {
+                padding: 1rem 1.2rem;
+                gap: 1rem;
+            }
+            .social-icon {
+                font-size: 2.4rem;
+                width: 2.8rem;
+            }
+            .card-title {
+                font-size: 1.2rem;
+            }
+            .card-sub {
+                font-size: 0.7rem;
+            }
+            .gradient-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Hover glow per brand */
+        .card-3d[data-brand="whatsapp"]:hover .social-icon { text-shadow: 0 0 12px #25D366; }
+        .card-3d[data-brand="telegram"]:hover .social-icon { text-shadow: 0 0 12px #26A5E4; }
+    </style>
+</head>
+<body>
+
+    <div class="particles-bg" id="particles"></div>
+
+    <div class="vertical-container">
+        <div class="main-header">
+            <h1 class="gradient-title float-slow">Pratama MD</h1>
+            <div class="sub-head">
+                <i class="fas fa-cube text-cyan-400"></i>
+                <span>Social Hub</span>
+                <i class="fas fa-cube text-cyan-400"></i>
+            </div>
+            <div class="w-20 h-1 bg-gradient-to-r from-cyan-400 to-blue-500 mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <a href="https://whatsapp.com/channel/0029Vb7Dz4i11ulHmRQvMK1D" target="_blank" rel="noopener noreferrer" class="card-3d" data-brand="whatsapp">
+            <div class="social-icon">
+                <i class="fab fa-whatsapp"></i>
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">Channel Informasi WhatsApp</h3>
+                <div class="card-sub">
+                    <i class="fas fa-link"></i>
+                    <span>Official Channel</span>
+                </div>
+                <div class="hover-line"></div>
+            </div>
+        </a>
+
+        <a href="https://t.me/PratamaMDInformasi" target="_blank" rel="noopener noreferrer" class="card-3d" data-brand="telegram">
+            <div class="social-icon">
+                <i class="fab fa-telegram-plane"></i>
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">Channel Informasi Telegram</h3>
+                <div class="card-sub">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Official Channel</span>
+                </div>
+                <div class="hover-line"></div>
+            </div>
+        </a>
+
+        <a href="https://t.me/PublicPratamaMD" target="_blank" rel="noopener noreferrer" class="card-3d" data-brand="telegram">
+            <div class="social-icon">
+                <i class="fab fa-telegram-plane"></i>
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">Room Public Telegram</h3>
+                <div class="card-sub">
+                    <i class="fas fa-globe"></i>
+                    <span>Room Public</span>
+                </div>
+                <div class="hover-line"></div>
+            </div>
+        </a>
+
+        <a href="https://t.me/Pratama_MD" target="_blank" rel="noopener noreferrer" class="card-3d" data-brand="telegram">
+            <div class="social-icon">
+                <i class="fab fa-telegram-plane"></i>
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">Contact Telegram</h3>
+                <div class="card-sub">
+                    <i class="fas fa-user-astronaut"></i>
+                    <span>Contact Owner</span>
+                </div>
+                <div class="hover-line"></div>
+            </div>
+        </a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        (function() {
+            const particlesContainer = document.getElementById('particles');
+            if (particlesContainer) {
+                const particleCount = 120;
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('span');
+                    const size = Math.random() * 4 + 1.2;
+                    particle.style.width = size + 'px';
+                    particle.style.height = size + 'px';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.top = Math.random() * 100 + '%';
+                    particle.style.animationDelay = Math.random() * 12 + 's';
+                    particle.style.animationDuration = Math.random() * 8 + 5 + 's';
+                    particle.style.opacity = Math.random() * 0.5 + 0.2;
+                    particle.style.background = `rgba(255, 255, 255, ${Math.random() * 0.5 + 0.3})`;
+                    particlesContainer.appendChild(particle);
+                }
+            }
+
+            const cards = document.querySelectorAll('.card-3d');
+            
+            function handleTilt(e, card) {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width;
+                const y = (e.clientY - rect.top) / rect.height;
+                
+                const maxRotate = 10;
+                const rotateY = (x - 0.5) * maxRotate * 2;
+                const rotateX = (0.5 - y) * maxRotate * 2;
+                
+                const shadowX = (x - 0.5) * 12;
+                const shadowY = (y - 0.5) * 10;
+                const blur = 18 + Math.abs((x - 0.5) * 12);
+                
+                card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(5px)`;
+                card.style.boxShadow = `${shadowX}px ${shadowY}px ${blur}px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.1) inset`;
+            }
+            
+            function resetTilt(card) {
+                card.style.transform = `perspective(800px) rotateX(0deg) rotateY(0deg) translateZ(0px)`;
+                card.style.boxShadow = '';
+            }
+            
+            cards.forEach(card => {
+                card.style.transition = 'transform 0.12s ease-out, box-shadow 0.2s ease-out';
+                card.addEventListener('mousemove', (e) => handleTilt(e, card));
+                card.addEventListener('mouseleave', () => resetTilt(card));
+                card.addEventListener('touchmove', (e) => {
+                    if (e.touches.length) {
+                        const touch = e.touches[0];
+                        const fakeEvent = { clientX: touch.clientX, clientY: touch.clientY };
+                        handleTilt(fakeEvent, card);
+                    }
+                });
+                card.addEventListener('touchend', () => resetTilt(card));
+            });
+
+            const spotlight = document.createElement('div');
+            spotlight.style.position = 'fixed';
+            spotlight.style.top = '0';
+            spotlight.style.left = '0';
+            spotlight.style.width = '100%';
+            spotlight.style.height = '100%';
+            spotlight.style.pointerEvents = 'none';
+            spotlight.style.zIndex = '2';
+            spotlight.style.background = 'radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(59,130,246,0.08), transparent 70%)';
+            spotlight.style.transition = 'background 0.08s linear';
+            document.body.appendChild(spotlight);
+            
+            document.addEventListener('mousemove', (e) => {
+                const x = (e.clientX / window.innerWidth) * 100;
+                const y = (e.clientY / window.innerHeight) * 100;
+                spotlight.style.setProperty('--x', x + '%');
+                spotlight.style.setProperty('--y', y + '%');
+                spotlight.style.background = `radial-gradient(circle at ${x}% ${y}%, rgba(59,130,246,0.12), transparent 70%)`;
+            });
+
+            const title = document.querySelector('.gradient-title');
+            if (title) {
+                document.addEventListener('mousemove', (e) => {
+                    const moveX = (e.clientX / window.innerWidth - 0.5) * 6;
+                    const moveY = (e.clientY / window.innerHeight - 0.5) * 4;
+                    title.style.transform = `translate(${moveX}px, ${moveY}px)`;
+                });
+            }
+
+            function syncHeights() {
+                let maxHeight = 0;
+                cards.forEach(card => {
+                    const h = card.offsetHeight;
+                    if (h > maxHeight) maxHeight = h;
+                });
+                if (maxHeight) {
+                    cards.forEach(card => {
+                        card.style.minHeight = maxHeight + 'px';
+                    });
+                }
+            }
+            window.addEventListener('load', () => {
+                syncHeights();
+                cards.forEach(c => c.style.opacity = '1');
+            });
+            window.addEventListener('resize', () => {
+                cards.forEach(c => c.style.minHeight = '');
+                syncHeights();
+            });
+        })();
+    </script>
+</body>
+</html>
